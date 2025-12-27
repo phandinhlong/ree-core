@@ -7,15 +7,16 @@ class HttpError extends DioError {
   final ErrorMessageParser? _errorMessageParser;
 
   HttpError({
-    required DioError dioError,
+    required DioException dioException,
     ErrorMessageParser? errorMessageParser,
   })  : _errorMessageParser = errorMessageParser,
         super(
-          requestOptions: dioError.requestOptions,
-          response: dioError.response,
-          type: dioError.type,
-          error: dioError.error,
-        );
+        requestOptions: dioException.requestOptions,
+        response: dioException.response,
+        type: dioException.type,
+        error: dioException.error,
+        message: dioException.message,
+      );
 
   @override
   String get message {
@@ -24,17 +25,15 @@ class HttpError extends DioError {
     }
 
     final parsedMessage = _errorMessageParser?.call(httpError: this);
-    if (parsedMessage != null) {
+    if (parsedMessage != null && parsedMessage.isNotEmpty) {
       return parsedMessage;
     }
 
-    return super.message;
+    return super.message ?? "Unexpected network error";
   }
 
   @override
-  String toString() {
-    return message;
-  }
+  String toString() => message;
 }
 
 String? laravelErrorMessageParser({

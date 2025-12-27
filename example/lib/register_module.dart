@@ -16,17 +16,16 @@ abstract class RegisterModule {
     return HttpClientWrapper(
       options: BaseOptions(
         baseUrl: "http://dev.sugamobile.com:26124",
-        connectTimeout: 30000,
-        receiveTimeout: 30000,
-      ),
-      logger: Logger(
-        level: Level.debug,
-        printer: SimplePrinter(),
+        connectTimeout: const Duration(milliseconds: 30000),
+        receiveTimeout: const Duration(milliseconds: 30000),
       ),
       oauth2Manager: oauth2Manager,
       verbose: true,
     );
   }
+
+  @singleton
+  Dio getDio(HttpClientWrapper client) => client.dio;
 
   @singleton
   Oauth2Manager getOauth2Manager(SharedPreferences prefs) {

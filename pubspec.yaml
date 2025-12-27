@@ -4,24 +4,24 @@ version: 1.2.0
 homepage:
 
 environment:
-  sdk: '>=2.13.0 <3.0.0'
-  flutter: ">=2.2.0"
+  sdk: ">=2.12.0 <4.0.0"
+  flutter: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
   # A powerful Http client for Dart, which supports Interceptors, FormData, Request Cancellation, File Downloading, Timeout etc.
-  dio: ^4.0.0
+  dio: ^5.9.0
 
   # A clean and lightweight loading/toast widget for Flutter, easy to use without context, support iOS、Android and Web
   flutter_easyloading: ^3.0.0
 
   # Toast Library for Flutter, Easily create toast messages in single line of code
-  fluttertoast: ^8.0.8
+  fluttertoast: ^9.0.0
 
   # Small, easy to use and extensible logger which prints beautiful logs.
-  logger: ^1.0.0
+  logger: ^2.6.2
 
   # A client library for authenticating with a remote service via OAuth2 on behalf of a user, and making authorized HTTP requests with the user's OAuth2 credentials.
   oauth2: ^2.0.0
@@ -33,10 +33,11 @@ dependencies:
   synchronized: ^3.0.0
 
 dev_dependencies:
+  build_runner: ^2.4.8
   flutter_test:
     sdk: flutter
 
   # An opiniated, community-driven set of lint rules for Dart and Flutter projects. Like pedantic but stricter
-  lint: ^1.6.0
+  lint: ^2.8.0
 
 flutter:

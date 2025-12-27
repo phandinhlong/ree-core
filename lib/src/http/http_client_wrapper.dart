@@ -62,9 +62,12 @@ class HttpClientWrapper {
     return unit;
   }
 
-  void onError(DioError e, ErrorInterceptorHandler handler) {
+  void onError(
+      DioException e,
+      ErrorInterceptorHandler handler,
+      ) {
     final httpError = HttpError(
-      dioError: e,
+      dioException: e,
       errorMessageParser: _errorMessageParser,
     );
 

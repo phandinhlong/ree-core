@@ -27,14 +27,14 @@ class _CounterViewState extends BaseViewState<CounterView, CounterViewModel> {
       children: [
         Text(
           viewModel.counter.toString(),
-          style: Theme.of(context).textTheme.headline4,
+          style: Theme.of(context).textTheme.headlineMedium,
         ),
         Row(
           children: [
             Obx(
               () => Text(
                 "Internal Counter: ${viewModel.internalCounter.toString()}",
-                style: Theme.of(context).textTheme.headline6,
+                style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
             TextButton(
