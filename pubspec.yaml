@@ -1,6 +1,6 @@
 name: app_core
 description: App Core Package split logic code and ui code.
-version: 1.2.0
+version: 2.0.0
 homepage:
 
 environment:
